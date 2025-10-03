@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hogwarts Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <h1>Hogwarts Explorer</h1>
+        <p>
+          Dive into the wizarding world! Discover your favourite characters,
+          browse spells, and assemble your dream Hogwarts squad powered by the
+          Harry Potter API.
+        </p>
+        <button id="random-character" class="button button--primary">
+          Reveal a random witch or wizard
+        </button>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80" alt="Illustration of Hogwarts" />
+      </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-live="polite">
+        <h2>Featured Character</h2>
+        <div id="featured-card" class="card card--featured">
+          <p class="placeholder">Tap the button above to reveal a character.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Browse the Hogwarts roster</h2>
+        <form id="filter-form" class="filters" autocomplete="off">
+          <label>
+            <span class="filters__label">Search by name</span>
+            <input
+              type="search"
+              id="search"
+              name="search"
+              placeholder="Hermione Granger"
+              aria-label="Search characters by name"
+            />
+          </label>
+          <label>
+            <span class="filters__label">House</span>
+            <select id="house" name="house" aria-label="Filter characters by house">
+              <option value="">Any house</option>
+              <option value="Gryffindor">Gryffindor</option>
+              <option value="Slytherin">Slytherin</option>
+              <option value="Ravenclaw">Ravenclaw</option>
+              <option value="Hufflepuff">Hufflepuff</option>
+            </select>
+          </label>
+          <label>
+            <span class="filters__label">Alive only</span>
+            <input type="checkbox" id="alive" name="alive" />
+          </label>
+        </form>
+
+        <div id="character-results" class="grid" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Spell of the moment ✨</h2>
+        <div id="spell-card" class="card card--spell">
+          <p class="placeholder">Loading spell...</p>
+        </div>
+        <button id="refresh-spell" class="button">Show another spell</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built with the
+        <a href="https://hp-api.onrender.com/" target="_blank" rel="noreferrer"
+          >Harry Potter API</a
+        >.
+      </p>
+    </footer>
+
+    <template id="character-card-template">
+      <article class="card card--character">
+        <div class="card__media">
+          <img loading="lazy" src="" alt="" />
+        </div>
+        <div class="card__content">
+          <h3 class="card__title"></h3>
+          <p class="card__meta"></p>
+          <dl class="card__details"></dl>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
